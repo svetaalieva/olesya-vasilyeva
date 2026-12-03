@@ -316,6 +316,7 @@ main>section{position:relative}
 .stage3d .hint svg{width:34px;height:12px}
 .stage3d.fallback canvas,.stage3d.fallback .hint{display:none}
 .stage3d.fallback{background:radial-gradient(closest-side,rgba(216,210,212,.18),rgba(216,210,212,0))}
+.adesc{display:none}
 .alist li button{transition:padding .5s var(--ease)}
 .alist li:hover button,.alist li.on button{padding-left:12px}
 .alist li.on b{color:#F4E3EA}
@@ -416,7 +417,12 @@ body.pmode{overflow:hidden}
   .fcta::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:1.5px solid var(--mauve);opacity:0;animation:ring 2.8s var(--ease) infinite}
   @keyframes ring{0%{opacity:.7;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.08)}}
   .hero{min-height:auto;display:flex;flex-direction:column-reverse}
-  .top{background:rgba(228,217,212,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .top{position:absolute;background:var(--slide)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .top.mini .burger{position:fixed;top:11px;right:16px;z-index:2;background:rgba(237,229,225,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(58,37,32,.22);color:var(--ink);box-shadow:0 10px 24px -10px rgba(36,23,18,.5);animation:pop .5s var(--ease)}
+  .top.open .burger{background:transparent;border-color:#fff;color:#fff;box-shadow:none}
+  .top.open{position:fixed}
+  .top.open.mini .logo,.top.open.mini .hbtn{visibility:hidden}
+  @keyframes pop{from{transform:scale(.5);opacity:0}}
   .hero .wrap{display:block;padding-top:0;padding-bottom:var(--sec)}
   .hphoto{position:relative;width:100%;height:58vh;min-height:360px;max-height:520px;margin:68px 0 28px}
   .hero h1{font-size:34px;line-height:1.1}
@@ -471,7 +477,19 @@ body.pmode{overflow:hidden}
   .qa summary{font-size:18px;padding:18px 0}
   .qa summary i{width:32px;height:32px}
   .art .wrap{display:flex;flex-direction:column}
-  .stage3d{order:-1;margin:0 0 20px;max-height:none;aspect-ratio:1/.85}
+  .art .left{display:contents}
+  .art .h2{order:1}.art .lead{order:2}.stage3d{order:3}.alist{order:4}.adesc{order:5}.art .after{order:6}
+  .stage3d{margin:8px 0 4px;max-height:none;aspect-ratio:1/.78}
+  .stage3d .tag{display:none}
+  .alist{display:grid!important;width:100%;grid-template-columns:1fr 1fr;gap:8px;border-top:0!important;margin-top:12px!important}
+  .alist li{border:0!important}
+  .alist button{display:flex!important;width:100%;justify-content:center;padding:13px 10px!important;border-radius:999px;border:1px solid rgba(216,210,212,.4)!important;transition:background-color .3s,color .3s,border-color .3s}
+  .alist li:hover button,.alist li.on button{padding-left:10px!important}
+  .alist button small,.alist button .ds{display:none!important}
+  .alist button b{font-size:17px!important;color:inherit!important}
+  .alist li.on button{background:#ECE7E9;border-color:#ECE7E9!important;color:var(--night)}
+  .adesc{display:block;margin:14px 0 0;color:#EAE2DE;font-size:15.5px;min-height:3.2em;transition:opacity .3s}
+  .adesc.sw{opacity:0}
   .stage3d .tag b{font-size:22px}
   .alist{margin-top:24px}
   .alist button{padding:15px 0}
@@ -665,6 +683,7 @@ body.pmode{overflow:hidden}
         <li><button aria-expanded="false"><b>На удачу</b><small>чтобы всё сложилось</small><span class="ds"><span>Для момента, когда важно, чтобы повезло: встреча, сделка, решение.</span></span></button></li>
         <li><button aria-expanded="false"><b>На желание</b><small>под одно желание</small><span class="ds"><span>Создаётся под конкретное желание и работает на него в свой срок.</span></span></button></li>
       </ul>
+      <p class="adesc" id="adesc">Поддерживает финансовые цели: приток денег, рост дохода, новые возможности.</p>
       <div class="after rv"><a class="btn line" href="#contact"><span>Узнать подробнее</span></a><span>Подробности в личном сообщении</span></div>
     </div>
     <div class="stage3d" id="stage3d">
@@ -4979,6 +4998,7 @@ const al=$$('#alist li');let silver=null;const st=$('#stage3d'),sn=$('#sname'),s
 function art(i){al.forEach((x,j)=>{const on=j===i;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-expanded',on)});
   const nm=al[i].querySelector('b').textContent,ds=al[i].querySelector('small').textContent;
   if(sn.textContent!==nm){tag.classList.add('sw');setTimeout(()=>{sn.textContent=nm;sd.textContent=ds;tag.classList.remove('sw')},300)}
+  const ad=$('#adesc'),dsx=al[i].querySelector('.ds span').textContent;if(ad.textContent!==dsx){ad.classList.add('sw');setTimeout(()=>{ad.textContent=dsx;ad.classList.remove('sw')},250)}
   silver&&silver.show(i)}
 al.forEach((li,i)=>{li.querySelector('button').addEventListener('click',()=>art(i));if(fine)li.addEventListener('pointerenter',()=>art(i))});
 try{if(!window.Silver)throw 0;silver=window.Silver.init($('#silver'))}catch(e){st.classList.add('fallback')}
@@ -5002,7 +5022,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'
 function fctaUpdate(){if(menu.classList.contains('on'))return;const h=$('#hero').getBoundingClientRect().bottom,f=$('#contact').getBoundingClientRect().top;fcta.classList.toggle('on',h<0&&f>innerHeight*.9)}
 
 const top=$('#top');let lastY=0;
-function headUpdate(){const y=scrollY;if(top.classList.contains('open'))return;top.classList.toggle('solid',y>40);top.classList.toggle('hide',innerWidth>860&&y>lastY&&y>600);lastY=y;fctaUpdate()}
+function headUpdate(){const y=scrollY;if(top.classList.contains('open'))return;top.classList.toggle('mini',innerWidth<=860&&y>70);top.classList.toggle('solid',y>40);top.classList.toggle('hide',innerWidth>860&&y>lastY&&y>600);lastY=y;fctaUpdate()}
 
 /* nerve line through the page */
 const svg=$('#nerve'),pG=$('#nGhost'),pL=$('#nLive'),head=$('#nHead'),halo=$('#nHalo'),grad=$('#ng');let len=0,table=[];
