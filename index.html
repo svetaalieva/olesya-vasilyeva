@@ -482,7 +482,8 @@ body.pmode{overflow:hidden}
   .logo small{font-size:12px;margin-top:4px}
   .top .wrap{gap:12px}
   .hbtn{min-height:42px!important;padding:0 18px!important;transition:opacity .3s}
-  .wish{left:auto;right:14px;bottom:12px}
+  .wish{left:auto;right:14px;bottom:12px;transition:opacity .4s,transform .5s var(--ease)}
+  .wish.away{opacity:0;transform:scale(.6);pointer-events:none}
   .wish canvas,.wish .wglow{width:58px;height:58px}.wish .wglow{margin-top:-29px}
   .wish .wlab{display:none}
   .wbox{grid-template-columns:1fr}
@@ -504,7 +505,7 @@ body.pmode{overflow:hidden}
   .hero .wrap{display:block;padding-top:0;padding-bottom:var(--sec)}
   .tick{height:34px;font-size:13px}
   .tkm{padding:0 12px;font-size:12.5px}
-  .hphoto{position:relative;width:100%;height:58vh;min-height:360px;max-height:520px;margin:102px 0 28px}
+  .hphoto{position:relative;width:100%;height:58vh;min-height:360px;max-height:520px;margin:102px 0 28px;top:auto}
   .hero h1{font-size:34px;line-height:1.1}
   .hero .lead{margin-top:18px}
   .cta{margin-top:24px}
@@ -5156,7 +5157,7 @@ function setMenu(on){
 burger.addEventListener('click',()=>setMenu(!menu.classList.contains('on')));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');setMenu(false);setTimeout(()=>{const el=document.querySelector(id);el&&scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='#hero'?0:60),behavior:'smooth'})},350)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
-function fctaUpdate(){if(menu.classList.contains('on'))return;const h=$('#hero').getBoundingClientRect().bottom,f=$('#contact').getBoundingClientRect().top;fcta.classList.toggle('on',h<0&&f>innerHeight*.9)}
+function fctaUpdate(){if(menu.classList.contains('on'))return;const h=$('#hero').getBoundingClientRect().bottom,f=$('#contact').getBoundingClientRect().top;fcta.classList.toggle('on',h<0&&f>innerHeight*.9);$('#wish').classList.toggle('away',innerWidth<=860&&h>innerHeight*.35)}
 
 const top=$('#top');let lastY=0;
 function headUpdate(){const y=scrollY;if(top.classList.contains('open'))return;top.classList.toggle('mini',innerWidth<=860&&y>70);top.classList.toggle('solid',y>40);top.classList.toggle('hide',innerWidth>860&&y>lastY&&y>600);lastY=y;fctaUpdate()}
