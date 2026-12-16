@@ -226,20 +226,20 @@ main>section{position:relative}
 }
 
 /* norm (life gallery) */
-.norm{padding-block:var(--sec)}
-.norm .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:36px}
-.norm .head .lead{max-width:40ch}
-.ngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:start}
-.ngrid figure:nth-child(2){margin-top:40px}.ngrid figure:nth-child(3){margin-top:12px}.ngrid figure:nth-child(4){margin-top:56px}
-.ngrid figure:nth-child(5){margin-top:24px}
-.ngrid figure:nth-child(1),.ngrid figure:nth-child(3){margin-bottom:44px}.ngrid figure:nth-child(2){margin-bottom:16px}
-.ngrid .ph{aspect-ratio:2/3;border-radius:4px;overflow:hidden}
+.norm{padding-block:var(--sec) clamp(64px,6vw,92px);background:#e4d9d6;position:relative;z-index:4}
+.norm .head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,4vw,62px)}
+.norm .head .lead{max-width:min(40ch,47%)}
+.ngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,19px)}
+.ngrid figure{overflow:hidden;border-radius:16% 16% 7% 7% / 9% 9% 4% 4%;background:#f0e5e0;box-shadow:0 0 0 1px rgba(114,66,82,.15),0 4px 0 rgba(87,46,54,.05)}
+.ngrid .ph{aspect-ratio:2/3;overflow:hidden}
 .ngrid img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.ngrid img{filter:saturate(.8) contrast(.96)}
-
-.ngrid figure:hover img{transform:scale(1.05)}
-.ngrid figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font:300 26px/1.2 var(--fd);letter-spacing:-.01em}
-.ngrid figcaption small{font:400 14px/1 var(--f);color:var(--ink2)}
+.ngrid figcaption{display:grid;place-items:center;min-height:clamp(44px,4.2vw,63px);color:#754658;font:400 clamp(18px,1.75vw,26px)/1.2 var(--fd);text-align:center}
+@media(min-width:1344px){
+  .norm .head,.ngrid{margin-inline:-12px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ngrid figure:hover img{transform:scale(1.05)}
+}
 
 /* method */
 .method{background:var(--taupe);color:#fff;padding-block:var(--sec);overflow:hidden}
@@ -537,15 +537,14 @@ body.pmode{overflow:hidden}
   .hphoto::before{inset:-3.2% -10% 0 10%}
   .method .wrap,.dirs .wrap,.how .head,.faq .wrap,.art .wrap,.final .wrap{display:block}
   .sign{font-size:40px}
-  .ngrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .ngrid figure:nth-child(n){margin-top:0}
-  .ngrid figure:nth-child(n){margin-bottom:0}
-  .ngrid figure:nth-child(2n){margin-top:28px}
-  .ngrid .fam{grid-column:1/-1;margin-top:8px!important}
+  .norm{padding-bottom:var(--sec)}
+  .norm .head{display:grid;gap:14px;margin-bottom:24px}
+  .norm .head .lead{max-width:48ch}
+  .ngrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .ngrid figcaption{min-height:clamp(44px,8vw,56px);font-size:clamp(18px,3.8vw,23px)}
+  .ngrid .fam{grid-column:1/-1;border-radius:28px 28px 14px 14px}
   .ngrid .fam .ph{aspect-ratio:10/11}
-  .ngrid .fam img{object-position:center 40%}
-  .ngrid figcaption{font-size:18px;margin-top:8px}
-  .norm .head{margin-bottom:24px;gap:14px}
+  .ngrid .fam img{object-position:center 55%}
   .method .txt{margin-top:20px}
   .mfacts{grid-template-columns:1fr;gap:0;margin-top:28px}
   .mfacts div{padding:12px 0}
@@ -722,11 +721,11 @@ body.pmode{overflow:hidden}
       <p class="lead rv">Я показываю не технику, а результат. Всё, к чему я веду вас, сначала стало частью моей жизни.</p>
     </div>
     <div class="ngrid">
-      <figure class="rv"><div class="ph"><img src="life/happiness.jpg" width="1000" height="1500" alt="Олеся в розовой куртке на катке" loading="lazy"></div><figcaption>Счастье</figcaption></figure>
-      <figure class="rv"><div class="ph"><img src="life/beauty.jpg" width="1000" height="1500" alt="Олеся за столиком на веранде кафе" loading="lazy"></div><figcaption>Красота</figcaption></figure>
-      <figure class="rv"><div class="ph"><img src="life/prosperity.jpg" width="1000" height="1500" alt="Олеся на террасе с видом на мечеть Кул-Шариф" loading="lazy"></div><figcaption>Достаток</figcaption></figure>
-      <figure class="rv"><div class="ph"><img src="life/harmony.jpg" width="1000" height="1500" alt="Олеся у светлой кирпичной стены" loading="lazy"></div><figcaption>Гармония</figcaption></figure>
-      <figure class="rv fam"><div class="ph"><img src="life/family.jpg?v=2" width="1024" height="1536" alt="Сгенерированный семейный портрет — Олеся обнимает двоих детей, стоящих спиной к камере" loading="lazy"></div><figcaption>Семья</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="life/happiness.jpg?v=3" width="1024" height="1536" alt="Олеся улыбается на дорожке в солнечном саду" loading="lazy"></div><figcaption>Счастье</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="life/beauty.jpg?v=3" width="1024" height="1536" alt="Портрет Олеси с бордовой каллой" loading="lazy"></div><figcaption>Красота</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="life/prosperity.jpg?v=3" width="1024" height="1536" alt="Блюдо с инжиром и гранатами у окна" loading="lazy"></div><figcaption>Достаток</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="life/harmony.jpg?v=3" width="1024" height="1536" alt="Утреннее солнце над морем и песчаным берегом" loading="lazy"></div><figcaption>Гармония</figcaption></figure>
+      <figure class="rv fam"><div class="ph"><img src="life/family.jpg?v=3" width="1024" height="1536" alt="Олеся вместе с детьми готовит выпечку на кухне" loading="lazy"></div><figcaption>Семья</figcaption></figure>
     </div>
   </div>
 </section>
