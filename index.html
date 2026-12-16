@@ -172,18 +172,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* nerve line */
 #nerve{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
 #nerve path{fill:none;stroke:url(#ng);stroke-width:2.2;stroke-linecap:round}
-#nerve .ghost{stroke-opacity:.2;stroke-dasharray:2 7}
+#nerve .ghost{stroke-opacity:.38;stroke-dasharray:2 7}
 #nerve circle{fill:url(#ng)}
-#nerve circle.pulse{fill:#fff;opacity:0}
+#nerve circle.pulse{fill:#fff;stroke:rgba(143,66,92,.42);stroke-width:1;opacity:0}
 #nerve circle.halo{fill:none;stroke:url(#ng);stroke-width:1.5;opacity:.5}
 .ax{position:absolute;width:1px;height:1px;pointer-events:none}
 main{position:relative}
 main>section{position:relative}
 
 /* hero */
-.hero{z-index:4;overflow:hidden;color:#fff4e8;background:radial-gradient(ellipse at 75% 21%,#582d31 0,transparent 36%),radial-gradient(ellipse at 48% 55%,#3a1e1b,transparent 69%),linear-gradient(120deg,#291715,#231312)}
+.hero{overflow:hidden;color:#fff4e8;background:radial-gradient(ellipse at 75% 21%,#582d31 0,transparent 36%),radial-gradient(ellipse at 48% 55%,#3a1e1b,transparent 69%),linear-gradient(120deg,#291715,#231312)}
 .hero .wrap{max-width:none;padding:10.3vw 0 5.1vw 5vw;min-height:56.28vw}
-.hcopy{width:53vw}
+.hcopy{position:relative;width:53vw}
+.hcopy .ax{left:max(calc(-1 * var(--gut)), -3.5vw)}
 .hero h1{font:300 5.05vw/.97 var(--fd);letter-spacing:.01em;-webkit-text-stroke:.022em}
 .hero h1 .l{display:block}
 .hero h1 .l:last-child{color:#d7959b;letter-spacing:.022em}
@@ -214,19 +215,33 @@ main>section{position:relative}
   .top:not(.solid) nav a{padding:.25vw 0}
 }
 
-/* about */
-.about{background:#f5ded9}
-.about .artwork img{width:100%;height:auto}
-.about .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* about | Elegant Pink Fabric by Eugenia Remark, Pexels 15404885 */
+.about{background:#f3e4de;color:#39201d;isolation:isolate}
+@media(min-width:861px){.about,.norm{scroll-margin-top:122px}}
+@media(min-width:861px) and (max-width:1040px){:root{--gut:28px}}
+.about::before{content:"";position:absolute;inset:0 31% 0 0;z-index:-1;
+  background:linear-gradient(90deg,rgba(86,28,44,.16),transparent 33%,rgba(243,228,222,.88) 73%,#f3e4de 94%),
+    url("about-silk.jpg") center 48% / cover no-repeat}
+.about .wrap{padding-block:clamp(72px,7vw,128px)}
+.about .txt{width:49%;margin-left:auto}
+.about h2{font:300 clamp(48px,5.1vw,80px)/1.04 var(--fd);letter-spacing:-.03em}
+.about h2 span,.about blockquote,.about .sign{color:#812f45}
+.about .lead{margin-top:clamp(22px,2vw,34px);font-size:clamp(17px,1.42vw,22px);line-height:1.55;text-wrap:pretty}
+.about blockquote{margin:clamp(30px,3vw,52px) 0 0 -.36em;font:italic clamp(25px,2.38vw,38px)/1.21 Georgia,"Times New Roman",serif;text-wrap:pretty}
+.about .sign{margin-top:22px}
 @media (max-width:860px){
-  /* Stack the two halves of the same PNG, keeping the lettering intact. */
-  .about::before{content:"";display:block;aspect-ratio:836/910;background:url("about.png") left top/200% auto no-repeat;mask-image:linear-gradient(black 85%,transparent)}
-  .about .artwork{position:relative;overflow:hidden;aspect-ratio:824/810;margin-top:-5%;mask-image:linear-gradient(transparent,black 6%)}
-  .about .artwork img{position:absolute;max-width:none;width:calc(100% * 1672 / 824);left:calc(-100% * 832 / 824);top:calc(-100% * 52 / 810)}
+  .about::before{inset:0 0 auto;height:clamp(185px,58vw,350px);
+    background:linear-gradient(0deg,#f3e4de 4%,rgba(243,228,222,.92) 15%,transparent 62%),url("about-silk-mobile.jpg") center 47% / cover no-repeat}
+  .about .wrap{padding-block:clamp(152px,47vw,285px) 42px}
+  .about .txt{width:auto;max-width:560px;margin-inline:auto;padding-inline:6px}
+  .about h2{font-size:clamp(36px,11vw,60px)}
+  .about .lead{margin-top:18px;font-size:clamp(16px,3.8vw,19px)}
+  .about blockquote{font-size:clamp(23px,6.3vw,32px);margin-top:24px}
+  .about .sign{margin-top:18px}
 }
 
 /* norm (life gallery) */
-.norm{padding-block:var(--sec) clamp(64px,6vw,92px);background:#e4d9d6;position:relative;z-index:4}
+.norm{padding-block:var(--sec) clamp(64px,6vw,92px);background:#e4d9d6}
 .norm .head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,4vw,62px)}
 .norm .head .lead{max-width:min(40ch,47%)}
 .ngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,19px)}
@@ -524,6 +539,7 @@ body.pmode{overflow:hidden}
   .top .logo small{color:inherit;font-size:14px}
   .hero .wrap{padding:90px var(--pad) 0}
   .hcopy{width:100%;max-width:560px;margin:auto}
+  .hcopy .ax{left:calc(-1 * var(--gut))}
   .hero h1{font-size:min(8.25vw,52px);line-height:1.06}
   .hero .lead{margin-top:20px;max-width:none;font-size:clamp(16px,3vw,19px);letter-spacing:0;text-wrap:balance}
   .cta{margin-top:24px;gap:10px;flex-wrap:wrap}
@@ -685,7 +701,7 @@ body.pmode{overflow:hidden}
 <section class="hero" id="hero">
   <div class="wrap">
     <div class="hcopy">
-      <span class="ax" data-ax="0" style="left:calc(var(--gut) * -1);top:8px"></span>
+      <span class="ax" data-ax="0" style="top:8px"></span>
       <h1><span class="l"><span>Цели сбываются легче,</span></span><span class="l"><span>когда нервная система</span></span><span class="l"><span>на вашей стороне</span></span></h1>
       <p class="lead hl">Я Олеся Васильева, гипностратег. Помогаю достигать целей через работу с нервной системой: деньги, отношения, здоровье, дети.</p>
       <div class="cta hl">
@@ -697,7 +713,7 @@ body.pmode{overflow:hidden}
         <div><b>Индивидуально</b><span>под ваш запрос</span></div>
         <div><b>1–2 встречи</b><span>иногда достаточно</span></div>
       </div>
-      <span class="ax" data-ax="1" style="left:calc(var(--gut) * -1);top:100%"></span>
+      <span class="ax" data-ax="1" style="top:100%"></span>
     </div>
   </div>
   <figure class="hphoto" id="hphoto"><img src="hero.jpg" width="1216" height="1642" fetchpriority="high" alt="Олеся Васильева"></figure>
@@ -705,12 +721,13 @@ body.pmode{overflow:hidden}
 
 <section class="about" id="about">
   <span class="ax" data-ax="2" style="left:0;top:0"></span>
-  <div class="artwork"><img src="about.png" width="1672" height="941" alt="" loading="lazy"></div>
-  <div class="txt">
-    <h2>Сапожник с сапогами</h2>
-    <p>Счастье, красота, достаток, гармония с людьми: сначала я дала всё это себе. Поэтому знаю дорогу и могу провести по ней вас.</p>
-    <blockquote>Я не обещаю того, чего нет в моей жизни. Я даю людям то, что уже дала себе.</blockquote>
-    <p>Олеся</p>
+  <div class="wrap">
+    <div class="txt">
+      <h2>Я начала <span>с себя</span></h2>
+      <p class="lead">Счастье, красота, достаток, гармония с людьми: сначала я дала всё это себе. Поэтому знаю дорогу и могу провести по ней вас.</p>
+      <blockquote>«Я не обещаю того, чего нет в моей жизни. Я даю людям то, что уже дала себе».</blockquote>
+      <p class="sign">Олеся</p>
+    </div>
   </div>
 </section>
 
@@ -5197,25 +5214,56 @@ function gx(){const w=document.querySelector('.norm .wrap'),cs=getComputedStyle(
   const right=document.documentElement.clientWidth-(r.right-parseFloat(cs.paddingRight));document.documentElement.style.setProperty('--gx',(right-g)+'px');
   $$('.ax[data-ax="2"],.ax[data-ax="3"]').forEach(a=>a.style.left=(r.left+parseFloat(cs.paddingLeft)-g)+'px')}
 function build(){
-  gx();const H=document.documentElement.scrollHeight,W=document.documentElement.clientWidth;
+  gx();const H=$('#main').offsetHeight,W=document.documentElement.clientWidth;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.setAttribute('height',H);
   const abs=el=>{let x=0,y=0,e=el;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]};
   const pts=$$('[data-ax]').sort((a,b)=>a.dataset.ax-b.dataset.ax).map(abs);
   {const bt=$('#tgEnd'),[bx,by]=abs(bt);const lx=pts[pts.length-1][0],y=by+bt.offsetHeight/2;pts.push([lx,y]);pts.push([bx+bt.offsetWidth+2,y])}
-  if(innerWidth<=860){const g=$('.ax[data-ax="0"]').getBoundingClientRect().left;pts.forEach(p=>{p[0]=Math.min(p[0],g)});const st=$('.ax[data-ax="6"]').getBoundingClientRect();
+  if(innerWidth<=860){const g=pts[2][0];pts.forEach(p=>{p[0]=g});const st=$('.ax[data-ax="6"]').getBoundingClientRect();
     pts[6]=[g,st.top+scrollY];pts[7]=[g,$('#steps').getBoundingClientRect().bottom+scrollY];const L=pts.length;pts[L-2]=[g,pts[L-2][1]];pts[L-1]=[g,pts[L-1][1]]}
+  // Bend into the gallery gutter across the fabric, clear of the hero text.
+  pts[2][0]=pts[1][0];
+  pts.splice(3,0,[pts[3][0],gallery.offsetTop]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;
   for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1];if(Math.abs(y1-y0)<3){d+=` L${x1} ${y1}`;continue}
     if(Math.abs(x1-x0)<2){d+=` L${x1} ${y1}`;continue}const dy=Math.max(60,(y1-y0)*.5);d+=` C${x0} ${y0+dy} ${x1} ${y1-dy} ${x1} ${y1}`}
   pG.setAttribute('d',d);pL.setAttribute('d',d);len=pL.getTotalLength();pL.style.strokeDasharray=len;
-  const ft=$('#contact').getBoundingClientRect().top+scrollY;grad.setAttribute('y1',ft-1);grad.setAttribute('y2',ft+1);
+  // Match the stroke to the background beneath each part of the continuous path.
+  grad.setAttribute('y2',H);
+  const rose='#95536b',light='#f3c5ca',pearl='#ffe7dd';
+  const bands=[[0,light],[$('#about').offsetTop,pearl],
+    [$('#about').offsetTop+(innerWidth<=860?Math.min(350,Math.max(185,innerWidth*.58)):$('#about').offsetHeight),rose],
+    [$('#method').offsetTop,light],[$('#dirs').offsetTop,rose],
+    [$('#art').offsetTop,pearl],[contact.offsetTop,'#ffffff']];
+  grad.replaceChildren();
+  bands.forEach(([y,color],i)=>{
+    for(const pos of [y,bands[i+1]?.[0]??H]){
+      const stop=document.createElementNS(svg.namespaceURI,'stop');
+      stop.setAttribute('offset',pos/H);stop.setAttribute('stop-color',color);grad.appendChild(stop)
+    }
+  });
   table=[];for(let s=0;s<=800;s++){const l=len*s/800;table.push([l,pL.getPointAtLength(l).y])}
   draw();
 }
 let shown=0,drawnL=0;const pulses=$$('#nerve .pulse');
-function pulseLoop(t){if(drawnL>160){pulses.forEach((c,i)=>{const k=((t/3200)+i*.5)%1;const p=pL.getPointAtLength(drawnL*k);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.style.opacity=(Math.sin(k*Math.PI)*.9).toFixed(2)})}if(!reduce)requestAnimationFrame(pulseLoop)}
+function pulseLoop(t){
+  // Keep the travelling lights in view even near the bottom of a long page.
+  const trail=Math.min(drawnL,innerHeight*.86);
+  pulses.forEach((c,i)=>{
+    const k=(t/3600+i*.5)%1,p=pL.getPointAtLength(drawnL-trail*(1-k));
+    c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);
+    c.style.opacity=trail>80?Math.sin(k*Math.PI).toFixed(2):0
+  });
+  if(!reduce)requestAnimationFrame(pulseLoop)
+}
 function draw(){
-  if(!len)return;const target=scrollY+innerHeight*.72;let l=0;for(let i=0;i<table.length;i++)if(table[i][1]<=target)l=Math.max(l,table[i][0]);
+  if(!len)return;const target=scrollY+innerHeight*.72;let l=0;
+  for(let i=0;i<table.length;i++){
+    const [dist,y]=table[i];
+    if(y<=target){l=dist;continue}
+    if(i>0){const prev=table[i-1];l=prev[0]+(dist-prev[0])*(target-prev[1])/(y-prev[1])}
+    break
+  }
   if(reduce)l=len;l=Math.min(l,shown);drawnL=l;pL.style.strokeDashoffset=len-l;const p=pL.getPointAtLength(l);head.setAttribute('cx',p.x);head.setAttribute('cy',p.y);halo.setAttribute('cx',p.x);halo.setAttribute('cy',p.y);
   $$('.step').forEach(s=>{const n=s.querySelector('.node').getBoundingClientRect();s.classList.toggle('lit',(p.y>n.top+scrollY-4&&p.x>=n.left+scrollX-4)||p.y>n.bottom+scrollY+30)});
 }
@@ -5254,6 +5302,7 @@ $$('.focus').forEach(el=>io.observe(el));
 let tick=false;function onScroll(){tick=false;headUpdate();draw();parUpdate()}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 let rz,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{headUpdate();if(innerWidth===lw&&!fine)return;lw=innerWidth;build()},150)});
+new ResizeObserver(build).observe($('#main'));
 dl.addEventListener('transitionend',e=>{if(e.propertyName==='grid-template-rows')build()});
 if(reduce)dl.addEventListener('click',()=>requestAnimationFrame(build));
 addEventListener('load',build);document.fonts&&document.fonts.ready.then(build);
