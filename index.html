@@ -230,8 +230,12 @@ main>section{position:relative}
 .about blockquote{margin:clamp(30px,3vw,52px) 0 0 -.36em;font:italic clamp(25px,2.38vw,38px)/1.21 Georgia,"Times New Roman",serif;text-wrap:pretty}
 .about .sign{margin-top:22px}
 @media (max-width:860px){
-  .about::before{inset:0 0 auto;height:clamp(185px,58vw,350px);
-    background:linear-gradient(0deg,#f3e4de 4%,rgba(243,228,222,.92) 15%,transparent 62%),url("about-silk-mobile.jpg") center 47% / cover no-repeat}
+  /* The silk starts behind the portrait, fading across the section boundary. */
+  .hero::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,#2b1618);pointer-events:none}
+  .about{--overlap:clamp(90px,29vw,158px);background:linear-gradient(#2b1618,#f3e4de 120px)}
+  .about::before{inset:calc(-1 * var(--overlap)) 0 auto;height:calc(clamp(185px,58vw,350px) + var(--overlap));pointer-events:none;
+    background:linear-gradient(0deg,#f3e4de 4%,rgba(243,228,222,.94) 12%,transparent 48%),url("about-silk-mobile.jpg") center 47% / cover no-repeat;
+    -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
   .about .wrap{padding-block:clamp(152px,47vw,285px) 42px}
   .about .txt{width:auto;max-width:560px;margin-inline:auto;padding-inline:6px}
   .about h2{font-size:clamp(36px,11vw,60px)}
@@ -549,9 +553,11 @@ body.pmode{overflow:hidden}
   .facts{margin:28px 0 36px;grid-template-columns:1fr 1.45fr 1.25fr;gap:8px}
   .facts b{font-size:clamp(14px,3.8vw,20px)}
   .facts span{font-size:clamp(12px,3vw,15px);margin-top:4px}
-  .hphoto{position:relative;right:auto;width:min(81%,430px);margin:0 auto;height:auto;aspect-ratio:608/821}
-  .hphoto::before,.hphoto img{border-radius:50% 50% 0 0 / 37% 37% 0 0}
-  .hphoto::before{inset:-3.2% -10% 0 10%}
+  .hero{padding-bottom:clamp(30px,8vw,46px)}
+  .hphoto{position:relative;z-index:1;right:auto;width:min(79%,430px);margin:0 auto;height:auto;aspect-ratio:608/821;transform:translateX(-3.5%)}
+  .hphoto::before,.hphoto img{border-radius:50% 50% 10% 10% / 37% 37% 7.4% 7.4%}
+  .hphoto::before{inset:-3.2% -7% -2% 7%}
+  .hphoto img{box-shadow:0 14px 32px rgba(32,12,16,.22)}
   .method .wrap,.dirs .wrap,.how .head,.faq .wrap,.art .wrap,.final .wrap{display:block}
   .sign{font-size:40px}
   .norm{padding-bottom:var(--sec)}
@@ -5236,7 +5242,7 @@ function build(){
   grad.setAttribute('y2',H);
   const rose='#95536b',light='#f3c5ca',pearl='#ffe7dd';
   const bands=[[0,light],[$('#about').offsetTop,pearl],
-    [$('#about').offsetTop+(innerWidth<=860?Math.min(350,Math.max(185,innerWidth*.58)):$('#about').offsetHeight),rose],
+    [$('#about').offsetTop+(innerWidth<=860?Math.min(350,Math.max(185,innerWidth*.58))*.54:$('#about').offsetHeight),rose],
     [$('#method').offsetTop,light],[$('#dirs').offsetTop,rose],
     [$('#art').offsetTop,pearl],[contact.offsetTop,'#ffffff']];
   grad.replaceChildren();
