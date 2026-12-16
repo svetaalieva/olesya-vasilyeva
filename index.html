@@ -539,7 +539,7 @@ body.pmode{overflow:hidden}
   .sign{font-size:40px}
   .norm{padding-bottom:var(--sec)}
   .norm .head{display:grid;gap:14px;margin-bottom:24px}
-  .norm .head .lead{max-width:48ch}
+  .norm .head .lead{max-width:48ch;text-wrap:balance}
   .ngrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
   .ngrid figcaption{min-height:clamp(44px,8vw,56px);font-size:clamp(18px,3.8vw,23px)}
   .ngrid .fam{grid-column:1/-1;border-radius:28px 28px 14px 14px}
@@ -566,7 +566,7 @@ body.pmode{overflow:hidden}
   .dir.on .m{grid-template-rows:1fr}
   .dir .arr{transform:rotate(90deg)}
   .dir.on .arr{transform:rotate(-90deg)}
-  .cgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px calc(var(--pad)*-1) 0;padding:0 var(--pad) 6px;scrollbar-width:none}
+  .cgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);gap:12px;margin:24px calc(var(--pad)*-1) 0;padding:0 var(--pad) 6px;scrollbar-width:none}
   .cgrid::-webkit-scrollbar{display:none}
   .case{flex:0 0 78%;scroll-snap-align:start}
   .case p{font-size:18px}
@@ -5170,9 +5170,23 @@ function setMenu(on){
   document.body.style.overflow=on?'hidden':'';document.body.classList.toggle('menu-on',on);fcta.classList.toggle('on',false);
 }
 burger.addEventListener('click',()=>setMenu(!menu.classList.contains('on')));
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');setMenu(false);setTimeout(()=>{const el=document.querySelector(id);el&&scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='#hero'?0:60),behavior:'smooth'})},350)}));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const id=a.getAttribute('href'),el=document.querySelector(id);
+  setMenu(false);
+  const offset=['#hero','#about','#life'].includes(id)?0:60;
+  setTimeout(()=>{if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-offset,behavior:reduce?'instant':'smooth'})},reduce?0:350)
+}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
-function fctaUpdate(){if(menu.classList.contains('on'))return;const h=$('#hero').getBoundingClientRect().bottom,f=$('#contact').getBoundingClientRect().top;fcta.classList.toggle('on',h<0&&f>innerHeight*.9);$('#wish').classList.toggle('away',h>innerHeight*.35)}
+const gallery=$('#life'),contact=$('#contact');
+function fctaUpdate(){
+  if(menu.classList.contains('on'))return;
+  const mobile=innerWidth<=860;
+  const clear=mobile && gallery.getBoundingClientRect().bottom<innerHeight-96 &&
+    contact.getBoundingClientRect().top>innerHeight;
+  fcta.classList.toggle('on',clear);
+  wish.classList.toggle('away',mobile?!clear:$('#hero').getBoundingClientRect().bottom>innerHeight*.35)
+}
 
 const top=$('#top');let lastY=0;
 function headUpdate(){const y=scrollY;if(top.classList.contains('open'))return;top.classList.toggle('mini',innerWidth<=860&&y>70);top.classList.toggle('solid',y>40);top.classList.toggle('hide',innerWidth>860&&y>lastY&&y>600);lastY=y;fctaUpdate()}
@@ -5239,7 +5253,7 @@ $$('.focus').forEach(el=>io.observe(el));
 
 let tick=false;function onScroll(){tick=false;headUpdate();draw();parUpdate()}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
-let rz,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth===lw&&!fine)return;lw=innerWidth;build()},150)});
+let rz,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{headUpdate();if(innerWidth===lw&&!fine)return;lw=innerWidth;build()},150)});
 dl.addEventListener('transitionend',e=>{if(e.propertyName==='grid-template-rows')build()});
 if(reduce)dl.addEventListener('click',()=>requestAnimationFrame(build));
 addEventListener('load',build);document.fonts&&document.fonts.ready.then(build);
