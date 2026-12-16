@@ -215,13 +215,12 @@ main>section{position:relative}
   .top:not(.solid) nav a{padding:.25vw 0}
 }
 
-/* about | Elegant Pink Fabric by Eugenia Remark, Pexels 15404885 */
-.about{background:#f3e4de;color:#39201d;isolation:isolate}
+/* about */
+.about{--paper:#fae6df;--mirror:url("about-mirror.jpg");background:var(--paper);color:#39201d;isolation:isolate}
 @media(min-width:861px){.about,.norm{scroll-margin-top:122px}}
 @media(min-width:861px) and (max-width:1040px){:root{--gut:28px}}
-.about::before{content:"";position:absolute;inset:0 31% 0 0;z-index:-1;
-  background:linear-gradient(90deg,rgba(86,28,44,.16),transparent 33%,rgba(243,228,222,.88) 73%,#f3e4de 94%),
-    url("about-silk.jpg") center 48% / cover no-repeat}
+.about::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--mirror) 42% top / cover no-repeat}
 .about .wrap{padding-block:clamp(72px,7vw,128px)}
 .about .txt{width:49%;margin-left:auto}
 .about h2{font:300 clamp(48px,5.1vw,80px)/1.04 var(--fd);letter-spacing:-.03em}
@@ -230,13 +229,15 @@ main>section{position:relative}
 .about blockquote{margin:clamp(30px,3vw,52px) 0 0 -.36em;font:italic clamp(25px,2.38vw,38px)/1.21 Georgia,"Times New Roman",serif;text-wrap:pretty}
 .about .sign{margin-top:22px}
 @media (max-width:860px){
-  /* The silk starts behind the portrait, fading across the section boundary. */
+  /* Keep the arch visible just below the portrait. */
   .hero::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,#2b1618);pointer-events:none}
-  .about{--overlap:clamp(90px,29vw,158px);background:linear-gradient(#2b1618,#f3e4de 120px)}
-  .about::before{inset:calc(-1 * var(--overlap)) 0 auto;height:calc(clamp(185px,58vw,350px) + var(--overlap));pointer-events:none;
-    background:linear-gradient(0deg,#f3e4de 4%,rgba(243,228,222,.94) 12%,transparent 48%),url("about-silk-mobile.jpg") center 47% / cover no-repeat;
-    -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
-  .about .wrap{padding-block:clamp(152px,47vw,285px) 42px}
+  .about{--arch:min(69vw,430px);background:linear-gradient(#2b1618,var(--paper) calc(var(--arch) * .43))}
+  .about::before{inset:calc(var(--arch) * -.05) 0 auto;height:var(--arch);
+    background:radial-gradient(ellipse 42% 52% at right top,#2b1618 7%,rgba(43,22,24,.66) 37%,transparent 100%),
+      var(--mirror) left top / 172% auto no-repeat;
+    -webkit-mask-image:linear-gradient(transparent,#000 13% 48%,transparent 95%);
+    mask-image:linear-gradient(transparent,#000 13% 48%,transparent 95%)}
+  .about .wrap{padding-block:calc(var(--arch) * .89) 42px}
   .about .txt{width:auto;max-width:560px;margin-inline:auto;padding-inline:6px}
   .about h2{font-size:clamp(36px,11vw,60px)}
   .about .lead{margin-top:18px;font-size:clamp(16px,3.8vw,19px)}
@@ -5235,7 +5236,7 @@ function build(){
   grad.setAttribute('y2',H);
   const rose='#95536b',light='#f3c5ca',pearl='#ffe7dd';
   const bands=[[0,light],[$('#about').offsetTop,pearl],
-    [$('#about').offsetTop+(innerWidth<=860?Math.min(350,Math.max(185,innerWidth*.58))*.54:$('#about').offsetHeight),rose],
+    [$('#about').offsetTop+(innerWidth<=860?parseFloat(getComputedStyle($('#about'),'::before').height)*.74:$('#about').offsetHeight),rose],
     [$('#method').offsetTop,light],[$('#dirs').offsetTop,rose],
     [$('#art').offsetTop,pearl],[contact.offsetTop,'#ffffff']];
   grad.replaceChildren();
